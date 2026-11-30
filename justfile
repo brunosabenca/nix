@@ -32,7 +32,21 @@ debug:
 # Update all flake inputs (nixCats-nvim first, then main flake)
 update:
     cd /home/bruno/git/nixCats-nvim && just update
+    just noctalia-bump
     sudo nix flake update --accept-flake-config
+
+# Bump noctalia to its latest release tag
+noctalia-bump:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    latest=$(gh api repos/noctalia-dev/noctalia/releases/latest --jq .tag_name)
+    current=$(grep -oP 'github:noctalia-dev/noctalia/\Kv[0-9.]+' flake.nix)
+    if [ "$latest" != "$current" ]; then
+        sed -i "s|github:noctalia-dev/noctalia/$current|github:noctalia-dev/noctalia/$latest|" flake.nix
+        echo "noctalia: $current -> $latest"
+    else
+        echo "noctalia: $current is latest"
+    fi
 
 # Update a specific flake input
 up input:
