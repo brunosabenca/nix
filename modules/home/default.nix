@@ -43,6 +43,7 @@
         nvd
         wlogout
         filezilla
+        thunderbird
         # subtitle font via flag rather than a managed vlcrc, so VLC can still save its prefs
         (symlinkJoin {
           inherit (vlc) name;
