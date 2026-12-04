@@ -100,6 +100,7 @@
         ./modules/mount-cave
         ./modules/desktop/niri
         ./modules/syncthing
+        ./modules/yubikey
         ./modules
         ./modules/home
         ./modules/claude-desktop
