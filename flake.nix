@@ -105,6 +105,7 @@
         ./modules/home
         ./modules/claude-desktop
         ./modules/firefox
+        ./modules/claudezilla
         ./modules/neovim
       ];
     in
