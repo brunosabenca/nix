@@ -32,7 +32,15 @@ in
     pkgs.cfssl
     pkgs.smartmontools
   ];
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    # Exit node for the other devices, so traffic leaves from the home IP when
+    # travelling: some sites (e.g. ActivoBank) break on airport/roaming IPs.
+    # "server" turns on IP forwarding; the node must also be approved as an exit
+    # node in the Tailscale admin console.
+    useRoutingFeatures = "server";
+    extraSetFlags = [ "--advertise-exit-node" ];
+  };
 
   # Exposes qbittorrent, syncthing and navidrome (and the kindle-calendar PNG on :8443) as HTTPS at
   # https://cave.<tailnet>.ts.net, reachable only from the tailnet. One unit
