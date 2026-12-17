@@ -12,7 +12,11 @@ in
   ];
 
   services.syncthing.settings.folders."calibre".path = "/home/${username}/Calibre";
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    # Allows using cave as an exit node (`tailscale set --exit-node=cave`).
+    useRoutingFeatures = "client";
+  };
 
   networking = {
     hostName = "firefly";
