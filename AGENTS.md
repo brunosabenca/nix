@@ -118,6 +118,8 @@ Only destructure inputs in the `outputs` function args when they are used **dire
 
 **Check which machine you are on before building anything** — run `hostname` and build that host's configuration. Never assume a host.
 
+**Never start a system build while another one is running** (one of the user's, or another agent session's). Before running `nix build` or `nixos-rebuild`, check for one in progress, e.g. `pgrep -af 'nixos-rebuild|nix build|nix-build'`. If one is running, don't start yours: tell the user and wait.
+
 Always verify after changes:
 ```bash
 sudo nixos-rebuild switch --flake .
