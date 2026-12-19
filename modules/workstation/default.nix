@@ -4,6 +4,7 @@
     ../core/mpv
     ../core/audio
     ../core/ssh
+    ./elecom-deft-pro
   ];
 
   environment.systemPackages = with pkgs; [
