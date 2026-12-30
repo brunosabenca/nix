@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   username,
   ...
@@ -30,6 +31,14 @@ in
     spotify
   ];
 
+  # VA-API driver, without which mpv falls back to decoding on the CPU.
+  hardware.graphics = {
+    enable = true;
+    extraPackages = [ pkgs.intel-media-driver ];
+  };
+
+  services.power-profiles-daemon.enable = true;
+
   systemd.services.battery-restore-thresholds = {
     description = "Restore battery charge thresholds to custom 50-80% after full charge";
     serviceConfig = {
@@ -47,14 +56,24 @@ in
     packages = [ pkgs.platformio-core.udev ];
   };
 
-  home-manager.users.${username}.programs.fish.functions = {
-    battery-full = {
-      description = "Temporarily charge battery to 100%";
-      body = "sudo smbios-battery-ctl --set-charging-mode=standard";
+  home-manager.users.${username}.programs = {
+    # The shared gpu-hq profile is too heavy for 4K HDR on the integrated GPU.
+    mpv.config = {
+      profile = lib.mkForce "fast";
+      hwdec = lib.mkForce "vaapi";
+      cache = true;
+      demuxer-readahead-secs = 20;
     };
-    battery-save = {
-      description = "Restore battery charge thresholds to firmware defaults (50-80%)";
-      body = "sudo smbios-battery-ctl ${restoreThresholds}";
+
+    fish.functions = {
+      battery-full = {
+        description = "Temporarily charge battery to 100%";
+        body = "sudo smbios-battery-ctl --set-charging-mode=standard";
+      };
+      battery-save = {
+        description = "Restore battery charge thresholds to firmware defaults (50-80%)";
+        body = "sudo smbios-battery-ctl ${restoreThresholds}";
+      };
     };
   };
 }
